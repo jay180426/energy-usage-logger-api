@@ -1,0 +1,23 @@
+meta {
+  name: Create reading - unknown device
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/readings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "deviceId": 999999,
+    "kwh": 1,
+    "recordedAt": "2026-12-21T10:00:00Z"
+  }
+}
+
+assert {
+  res.status: eq 404
+}

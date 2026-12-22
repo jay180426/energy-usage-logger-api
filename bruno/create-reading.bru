@@ -1,0 +1,23 @@
+meta {
+  name: Create reading
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/readings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "deviceId": 1,
+    "kwh": 2.5,
+    "recordedAt": "2026-12-21T10:00:00Z"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

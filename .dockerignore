@@ -1,0 +1,8 @@
+# Never send secrets or build output into the image build
+.env
+target/
+.git/
+.idea/
+.vscode/
+bruno/
+*.md

@@ -18,6 +18,22 @@ services:
       timeout: 5s
       retries: 10
 
+  app:
+    build: .
+    image: energy-usage-logger-api:local
+    container_name: energy-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8081}:8081"
+
 volumes:
   energy-pgdata:
     name: energy-pgdata

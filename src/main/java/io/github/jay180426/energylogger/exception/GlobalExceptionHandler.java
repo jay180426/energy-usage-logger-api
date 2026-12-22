@@ -73,4 +73,11 @@ public class GlobalExceptionHandler {
         problem.setTitle("Invalid date range");
         return problem;
     }
+
+    @ExceptionHandler(InvalidReportParameterException.class)
+    public ProblemDetail handleInvalidReportParameter(InvalidReportParameterException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Invalid report parameter");
+        return problem;
+    }
 }

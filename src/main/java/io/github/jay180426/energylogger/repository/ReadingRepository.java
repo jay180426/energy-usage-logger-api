@@ -16,4 +16,36 @@ public interface ReadingRepository extends JpaRepository<Reading, Long> {
             order by r.recordedAt
             """)
     List<Reading> findForDeviceBetween(Long deviceId, Instant from, Instant to);
+
+    /** Daily report: total kWh per device in [start, end), sorted by device name. */
+    @Query(value = """
+            SELECT d.id        AS "deviceId",
+                   d.name      AS "deviceName",
+                   d.type      AS "deviceType",
+                   SUM(r.kwh)  AS "totalKwh",
+                   COUNT(*)    AS "readingCount"
+            FROM readings r
+            JOIN devices d ON d.id = r.device_id
+            WHERE r.recorded_at >= :start
+              AND r.recorded_at <  :end
+            GROUP BY d.id, d.name, d.type
+            ORDER BY d.name
+            """, nativeQuery = true)
+    List<DeviceUsageRow> totalsPerDevice(Instant start, Instant end);
+
+    /** Top report: total kWh per device in [start, end), highest first, name as tie-breaker. */
+    @Query(value = """
+            SELECT d.id        AS "deviceId",
+                   d.name      AS "deviceName",
+                   d.type      AS "deviceType",
+                   SUM(r.kwh)  AS "totalKwh",
+                   COUNT(*)    AS "readingCount"
+            FROM readings r
+            JOIN devices d ON d.id = r.device_id
+            WHERE r.recorded_at >= :start
+              AND r.recorded_at <  :end
+            GROUP BY d.id, d.name, d.type
+            ORDER BY "totalKwh" DESC, d.name
+            """, nativeQuery = true)
+    List<DeviceUsageRow> topDevices(Instant start, Instant end);
 }

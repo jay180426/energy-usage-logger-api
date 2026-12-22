@@ -1,0 +1,14 @@
+meta {
+  name: List devices
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/devices
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Create device - invalid
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/devices
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "",
+    "type": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+}
